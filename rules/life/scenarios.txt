@@ -1,0 +1,274 @@
+# Scenarios of the world life: node brain.mjs --check=life
+# Every scenario starts from the town, town.txt, and adds its own lines: "# name", who is where and what is different,
+# then expect: / never: (deeds "who action ..." or facts, split by ";") and within: turns. An empty line ends it.
+# They go in pairs: a thing happens / the same scene with one thing different, and it does not. A red one is a law the world lacks.
+# People act in the order they are listed: in 10 and 11 bob comes first, or alice is gone before he can give.
+# Up to 9 turns no cycle of the day shows: hunger comes after 10 turns fed, tiredness after 10 awake, night on turn 10. Longer only when the scenario is about that.
+# worlds: the sub-worlds these scenarios run on. alone: the block is a whole scene and does not start from the town, rules/town.txt.
+# A block with no expect: and no never: is a scene to run, node brain.mjs life/<its first word>; the check passes it by.
+worlds: base, life
+
+# 1 money is for spending: hungry in the office with a coin of her own, she goes and buys, and does not work first
+people: alice
+alice in office
+money: coin
+alice holds coin
+expect: alice buy bread coin; alice eat bread
+never: alice work
+within: 3
+
+# 2 the same without a coin: she earns one
+people: alice
+alice in office
+expect: alice work wage; alice buy bread wage; alice eat bread
+within: 4
+
+# 3 the same as 2, but she is tired: she sleeps before she works
+people: alice
+alice in office
+alice energy tired
+expect: alice sleep; alice work wage
+never: alice eat bread
+within: 5
+
+# 4 sam sells in the cafe: what alice pays is in his hands
+people: alice
+alice in cafe
+money: coin
+alice holds coin
+expect: alice eat bread; sam holds coin
+within: 4
+
+# 5 the same, and bob is there and sells nothing: he gets nothing
+people: alice, bob
+alice in cafe
+bob in cafe
+bob hunger full
+money: coin
+alice holds coin
+expect: alice eat bread
+never: bob holds coin
+within: 4
+
+# 6 two hungry, two wages a day: by the evening both have eaten
+people: alice, bob
+alice in office
+bob in office
+expect: alice hunger full; bob hunger full
+within: 9
+
+# 7 three hungry, two wages a day: the third eats only the next morning
+people: alice, bob, carol
+alice in office
+bob in office
+carol in office
+expect: alice hunger full; bob hunger full; world time night; carol hunger full
+within: 20
+
+# 8 a person sells: otis has a pie for sale, alice is hungry and has a coin
+people: alice, otis
+alice in park
+otis in park
+otis hunger full
+things: pie
+pie edible yes
+otis holds pie
+otis sells pie
+money: coin
+alice holds coin
+expect: alice eat pie; otis holds coin
+never: alice go
+within: 4
+
+# 9 the same, but the pie is not for sale: it stays his
+people: alice, otis
+alice in park
+otis in park
+otis hunger full
+things: pie
+pie edible yes
+otis holds pie
+money: coin
+alice holds coin
+never: alice holds pie; alice eat pie
+within: 4
+
+# 10 a person gives: bob wants alice to have his pie, she has no money
+people: bob, alice
+alice in park
+bob in park
+bob hunger full
+things: pie
+pie edible yes
+bob holds pie
+goal bob: alice holds pie
+expect: alice eat pie
+within: 4
+
+# 11 the same, but bob does not want that: he keeps it
+people: bob, alice
+alice in park
+bob in park
+bob hunger full
+things: pie
+pie edible yes
+bob holds pie
+never: alice holds pie; alice eat pie
+within: 4
+
+# 12 one loaf is not all the bread there is: bob and alice both have a coin, both buy and both eat
+people: alice, bob
+alice in cafe
+bob in cafe
+money: coin, coin2
+alice holds coin
+bob holds coin2
+expect: alice hunger full; bob hunger full
+within: 4
+
+# 13 fed in the morning, hungry on turn 11, and it is night: the cafe is closed, she does not get in, coin or no coin
+people: alice
+alice in park
+alice hunger full
+money: coin
+alice holds coin
+never: alice go cafe; alice eat bread
+within: 12
+
+# 14 the same, a little longer: in the morning the cafe opens and she eats
+people: alice
+alice in park
+alice hunger full
+money: coin
+alice holds coin
+expect: alice go cafe; alice eat bread
+within: 18
+
+# 15 sam lives too: he gets hungry and tired, eats, sleeps at home, and by day he is back at work
+people: alice
+alice in park
+alice hunger full
+expect: sam eat; sam go home; sam sleep; sam go cafe
+within: 16
+
+# alice-bob  Two people, one world. Bob starts his day in the park, already fed.
+alone
+people: alice, bob, sam
+places: home, office, cafe, park
+money: coin, coin2
+things: bread, bread2, bread3
+alice in home
+bob in park
+bob hunger full
+bob mood sad
+sam in cafe
+sam works_in cafe
+sam hunger full
+bread edible yes
+sam sells bread
+sam holds bread
+bread2 edible yes
+sam sells bread2
+sam holds bread2
+bread3 edible yes
+sam sells bread3
+sam holds bread3
+coin in office
+office offers coin
+coin wage_of office
+coin2 in office
+office offers coin2
+coin2 wage_of office
+
+# alice  Alice is at home. There is an office, a cafe and a park.
+alone
+people: alice, sam
+places: home, office, cafe, park
+money: coin
+things: bread, bread2, bread3
+alice in home
+sam in cafe
+sam works_in cafe
+sam hunger full
+bread edible yes
+sam sells bread
+sam holds bread
+bread2 edible yes
+sam sells bread2
+sam holds bread2
+bread3 edible yes
+sam sells bread3
+sam holds bread3
+coin in office
+office offers coin
+coin wage_of office
+
+# ask  Bob looks for Alice. Otis knows where she is. Bob asks him.
+alone
+people: alice, bob, otis
+places: home, office, cafe, park
+alice in park
+bob in home
+otis in home
+alice hunger full
+bob hunger full
+otis hunger full
+knows otis: alice in park
+goal bob: alice in ?p, bob in ?p
+turns: 8
+
+# lie  The same, but otis hides alice.
+alone
+people: alice, bob, otis
+places: home, office, cafe, park
+alice in park
+bob in home
+otis in home
+alice hunger full
+bob hunger full
+otis hunger full
+otis hides alice
+knows otis: alice in park
+goal bob: alice in ?p, bob in ?p
+turns: 8
+
+# mistaken  Otis thinks Alice is in the cafe. He is wrong, but he does not lie.
+alone
+people: alice, bob, otis
+places: home, office, cafe, park
+alice in park
+bob in home
+otis in home
+alice hunger full
+bob hunger full
+otis hunger full
+knows otis: alice in cafe
+goal bob: alice in ?p, bob in ?p
+turns: 8
+
+# nobody-knows  The same, but otis does not know.
+alone
+people: alice, bob, otis
+places: home, office, cafe, park
+alice in park
+bob in home
+otis in home
+alice hunger full
+bob hunger full
+otis hunger full
+goal bob: alice in ?p, bob in ?p
+turns: 8
+
+# tell  Nobody asks. Otis himself wants Bob to hear about Alice.
+alone
+people: alice, bob, otis
+places: home, office, cafe, park
+alice in park
+bob in home
+otis in home
+alice hunger full
+bob hunger full
+otis hunger full
+knows otis: alice in park
+goal otis: bob heard_of alice
+turns: 6

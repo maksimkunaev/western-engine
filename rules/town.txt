@@ -1,0 +1,25 @@
+# The town every scenario starts from, written once: four places, two wages a day, and Sam, who works in the cafe and sells three loaves.
+# A person sells, not a place. In the morning the wages Sam took are wages again, and what was eaten is baked anew.
+# A scenario adds to it: who is where, what they hold, what is different. node brain.mjs --check=<world>
+places: home, office, cafe, park
+people: sam
+money: wage, wage2
+things: bread, bread2, bread3
+sam in cafe
+sam works_in cafe
+sam hunger full
+bread edible yes
+sam sells bread
+sam holds bread
+bread2 edible yes
+sam sells bread2
+sam holds bread2
+bread3 edible yes
+sam sells bread3
+sam holds bread3
+wage in office
+office offers wage
+wage wage_of office
+wage2 in office
+office offers wage2
+wage2 wage_of office

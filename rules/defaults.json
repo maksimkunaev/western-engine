@@ -1,0 +1,20 @@
+{
+ "properties": {
+  "person": {
+   "alive": "yes",
+   "size": "medium",
+   "morality": "medium",
+   "mood": "neutral",
+   "hunger": "hungry",
+   "energy": "rested",
+   "body": "clean",
+   "health": "well"
+  },
+  "thing": {
+   "portable": "yes"
+  },
+  "money": {
+   "portable": "yes"
+  }
+ }
+}

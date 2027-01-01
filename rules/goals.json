@@ -1,0 +1,15 @@
+{
+ "person": [
+  {"when": "always", "goal": ["?me", "alive", "yes"]},
+  {"when": "always", "goal": ["not", "?me", "safe", "no"]},
+  {"when": "sometimes", "goal": ["not", "?y", "asks_about", "?z"]},
+  {"when": "sometimes", "goal": ["not", "?me", "worries_about", "?y"]},
+  {"when": "sometimes", "goal": ["not", "?me", "hunger", "hungry"]},
+  {"when": "sometimes", "goal": ["not", "?me", "resents", "?y"]},
+  {"when": "sometimes", "goal": ["not", "?me", "body", "dirty"]},
+  {"when": "sometimes", "goal": ["not", "?me", "mood", "sad"]},
+  {"when": "sometimes", "goal": ["not", "?me", "energy", "tired"]},
+  {"when": "sometimes", "goal": ["not", "?me", "away_from", "?p"]},
+  {"when": "sometimes", "goal": ["not", "?me", "lonely", "yes"]}
+ ]
+}

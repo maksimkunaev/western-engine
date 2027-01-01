@@ -1,0 +1,158 @@
+# Scenarios of the world base (walking, seeing, asking, lying, time): node brain.mjs --check=base
+# There is no town below base, so every scenario lists its own places. A scenario is "# name", the lines of a scene, "goal <who>: ..." for what they want,
+# then expect: / never: (deeds "who action ..." or facts, split by ";") and within: turns. An empty line ends it.
+# A person here wants nothing but to answer a question, so whoever must move is given a goal. Night comes on turn 10: up to 9 turns it does not show.
+# What people know is not a fact of the world and cannot be expected directly: it is seen by what they do.
+# worlds: the sub-worlds these scenarios run on. alone: the block is a whole scene and does not start from the town, rules/town.txt.
+# A block with no expect: and no never: is a scene to run, node brain.mjs base/<its first word>; the check passes it by.
+worlds: base
+
+# 1 bob looks for alice, otis knows where she is: he asks, is told, goes there
+alone
+people: bob, otis, alice
+places: home, cafe, park
+bob in home
+otis in home
+alice in park
+knows otis: alice in park
+goal bob: alice in ?p, bob in ?p
+expect: bob ask otis alice; otis tell bob alice; bob go park
+never: otis lie; otis dont_know
+within: 6
+
+# 1b the same, but otis hides alice: he names another place and bob goes there
+alone
+people: bob, otis, alice
+places: home, cafe, park
+bob in home
+otis in home
+alice in park
+otis hides alice
+knows otis: alice in park
+goal bob: alice in ?p, bob in ?p
+expect: bob ask otis alice; otis lie bob alice cafe; bob go cafe
+never: otis tell
+within: 3
+
+# 1c the same as 1b, but there is no other place to name: otis refuses to answer
+alone
+people: bob, otis, alice
+places: home, park
+bob in home
+otis in home
+alice in park
+otis hides alice
+knows otis: alice in park
+goal bob: alice in ?p, bob in ?p
+expect: bob ask otis alice; otis refuse bob alice
+never: otis tell; otis lie
+within: 3
+
+# 1d the same as 1, but carol stands with them and looks for alice too: she hears the answer and has no need to ask
+alone
+people: bob, otis, carol, alice
+places: home, cafe, park
+bob in home
+otis in home
+carol in home
+alice in park
+knows otis: alice in park
+goal bob: alice in ?p, bob in ?p
+goal carol: alice in ?p, carol in ?p
+expect: otis tell bob alice; carol go park
+never: carol ask
+within: 4
+
+# 2 the same as 1, but otis does not know: he says so. Nine turns, and it is still day
+alone
+people: bob, otis, alice
+places: home, cafe, park
+bob in home
+otis in home
+alice in park
+goal bob: alice in ?p, bob in ?p
+expect: bob ask otis alice; otis dont_know bob alice
+never: otis tell; otis lie; world time night
+within: 9
+
+# 2b bob asked otis once, long ago; now otis knows, and a new day has come: bob asks again
+alone
+people: bob, otis, alice
+places: home, cafe, park
+bob in home
+otis in home
+alice in park
+knows bob: otis was_asked alice
+knows otis: alice in park
+goal bob: alice in ?p, bob in ?p
+expect: bob ask otis alice; otis tell bob alice
+within: 15
+
+# 3 bob looks for alice and there is nobody to ask: he looks in one place after another and finds her
+alone
+people: bob, alice
+places: home, cafe, park
+bob in home
+alice in park
+goal bob: alice in ?p, bob in ?p
+expect: bob go park
+within: 6
+
+# 4 a gun lies in the cafe, it is nobody's, bob wants it at home: he takes it, carries it and puts it down
+alone
+people: bob
+places: home, cafe
+things: gun
+bob in cafe
+gun in cafe
+goal bob: gun in home
+expect: bob take gun; bob go home; bob drop gun; gun in home
+within: 4
+
+# 4b the same, but the gun is alice's: he needs it, so he takes it, and in his hands it is stolen
+alone
+people: bob, alice
+places: home, cafe
+things: gun
+bob in cafe
+alice in home
+gun in cafe
+alice owns gun
+goal bob: gun in home
+expect: bob take gun; gun stolen yes; gun in home
+within: 6
+
+# 4c the same as 4b, but bob is cruel: a hand can take what is not his
+alone
+people: bob, alice
+places: home, cafe
+things: gun
+bob in cafe
+alice in home
+gun in cafe
+alice owns gun
+bob morality low
+goal bob: gun in home
+expect: bob take gun; gun in home
+within: 4
+
+# 5 bob wants a gun and does not know where it is, otis does: he asks about a thing as he would about a person
+alone
+people: bob, otis
+places: home, cafe
+things: gun
+bob in home
+otis in home
+gun in cafe
+knows otis: gun in cafe
+goal bob: bob holds gun
+expect: bob ask otis gun; otis tell bob gun; bob take gun
+within: 6
+
+# 6 the clock: nine turns of day, and on the tenth it is night
+alone
+people: bob
+places: home
+bob in home
+expect: world time night
+within: 10

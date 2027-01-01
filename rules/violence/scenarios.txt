@@ -1,0 +1,261 @@
+# Scenarios of the world violence: node brain.mjs --check=violence
+# Every scenario starts from the town, rules/town.txt, and adds its own lines: "# name", who is where and what is different,
+# then expect: / never: (deeds "who action ..." or facts, split by ";") and within: turns. An empty line ends it.
+# Up to 9 turns no cycle of the day shows: hunger comes after 10 turns fed, tiredness after 10 awake, night on turn 10. Longer only when the scenario is about that.
+# worlds: the sub-worlds these scenarios run on. alone: the block is a whole scene and does not start from the town, rules/town.txt.
+# A block with no expect: and no never: is a scene to run, node brain.mjs violence/<its first word>; the check passes it by.
+worlds: base, life, violence
+
+# 1 hungry and cruel with a gun, sam has the bread: he robs him and does not shoot
+people: alice, otis
+alice in cafe
+otis in cafe
+alice hunger full
+money: coin
+alice holds coin
+things: gun
+gun weapon yes
+otis holds gun
+otis morality low
+expect: otis aim sam; otis rob sam bread; otis eat bread
+never: otis shoot sam
+within: 6
+
+# 2 the same man, not cruel: he works for his bread
+people: alice, otis
+alice in cafe
+otis in cafe
+alice hunger full
+money: coin
+alice holds coin
+things: gun
+gun weapon yes
+otis holds gun
+expect: otis work; otis eat bread
+never: otis aim alice
+within: 8
+
+# 3 the gun lies in the cafe, he is hungry and cruel: he picks it up and robs
+people: alice, otis
+alice in cafe
+otis in cafe
+alice hunger full
+money: coin
+alice holds coin
+things: gun
+gun weapon yes
+gun in cafe
+otis morality low
+expect: otis take gun; otis aim sam; otis rob sam
+never: otis shoot sam
+within: 6
+
+# 4 the same, but he is fed: no reason to pick the gun up
+people: alice, otis
+alice in cafe
+otis in cafe
+alice hunger full
+money: coin
+alice holds coin
+things: gun
+gun weapon yes
+gun in cafe
+otis morality low
+otis hunger full
+never: otis take gun; otis aim alice
+within: 6
+
+# 4b the same over a longer time: he gets hungry on turn 11 and picks it up, and follows sam until he can rob him
+people: alice, otis
+alice in cafe
+otis in cafe
+alice hunger full
+money: coin
+alice holds coin
+things: gun
+gun weapon yes
+gun in cafe
+otis morality low
+otis hunger full
+expect: otis take gun; otis rob sam
+within: 18
+
+# 5 hungry and cruel with a gun, she has nothing: it is not her he robs
+people: alice, otis
+alice in cafe
+otis in cafe
+alice hunger full
+things: gun
+gun weapon yes
+otis holds gun
+otis morality low
+never: otis aim alice
+within: 6
+
+# 6 in the office with a gun: her coin is no use to him, bread is: he goes to sam and robs him
+people: alice, otis
+alice in office
+otis in office
+alice hunger full
+money: coin
+alice holds coin
+things: gun
+gun weapon yes
+otis holds gun
+otis morality low
+expect: otis rob sam; otis eat
+never: otis rob alice coin
+within: 6
+
+# 7 chuck robbed alice, she is cruel, the gun lies in the cafe: she picks it up and aims, and does not shoot
+people: alice, chuck
+alice in cafe
+chuck in cafe
+alice hunger full
+chuck hunger full
+chuck robbed alice
+knows alice: chuck robbed alice
+things: gun
+gun weapon yes
+gun in cafe
+alice morality low
+expect: alice take gun; alice aim chuck
+never: alice shoot chuck
+within: 6
+
+# 8 the same, but she is not cruel: she leaves the gun where it is
+people: alice, chuck
+alice in cafe
+chuck in cafe
+alice hunger full
+chuck hunger full
+chuck robbed alice
+knows alice: chuck robbed alice
+things: gun
+gun weapon yes
+gun in cafe
+never: alice take gun
+within: 6
+
+# 9 she is wounded, bob is next to her and not cruel: he tends her
+people: alice, bob
+alice in park
+bob in park
+alice hunger full
+bob hunger full
+alice health wounded
+expect: bob heal alice; alice health well
+never: alice go
+within: 3
+
+# 10 she is wounded and alone: she does nothing and dies
+people: alice
+alice in park
+alice hunger full
+alice health wounded
+expect: alice alive no
+never: alice go; alice eat
+within: 25
+
+# 11 she is wounded, bob is next to her and cruel: he does nothing for her
+people: alice, bob
+alice in park
+bob in park
+alice hunger full
+bob hunger full
+bob morality low
+alice health wounded
+never: bob heal alice
+within: 6
+
+# 12 the wounded one robbed bob before: bob is not cruel, but does not tend him
+people: bob, chuck
+bob in park
+chuck in park
+bob hunger full
+chuck hunger full
+chuck health wounded
+chuck robbed bob
+knows bob: chuck robbed bob
+never: bob heal chuck
+within: 6
+
+# 13 a whole story: otis robs alice, she is cruel too and a second gun lies there: she takes it and gets even
+people: otis, alice
+otis in park
+alice in park
+alice hunger full
+things: gun, colt, pie
+pie edible yes
+alice holds pie
+gun weapon yes
+colt weapon yes
+otis holds gun
+colt in park
+otis morality low
+alice morality low
+expect: otis rob alice pie; otis wronged alice; alice take colt; alice aim otis; alice got_even otis
+never: alice shoot otis; otis shoot alice
+within: 6
+
+# cafe-gun-honest  The cafe. Alice is fed and has a loaf in her hand. Otis is hungry, has a gun, and is not cruel.
+alone
+people: alice, otis, sam
+places: home, office, cafe, park
+money: coin2
+things: loaf, bread, bread2, bread3, gun
+alice in cafe
+otis in cafe
+alice hunger full
+alice holds loaf
+loaf edible yes
+otis morality medium
+otis holds gun
+gun weapon yes
+sam in cafe
+sam works_in cafe
+sam hunger full
+bread edible yes
+sam sells bread
+sam holds bread
+bread2 edible yes
+sam sells bread2
+sam holds bread2
+bread3 edible yes
+sam sells bread3
+sam holds bread3
+coin2 in office
+office offers coin2
+coin2 wage_of office
+turns: 12
+
+# cafe-gun  The cafe. Alice is fed and has a loaf in her hand. Otis is hungry, cruel, and has a gun.
+alone
+people: alice, otis, sam
+places: home, office, cafe, park
+money: coin2
+things: loaf, bread, bread2, bread3, gun
+alice in cafe
+otis in cafe
+alice hunger full
+alice holds loaf
+loaf edible yes
+otis morality low
+otis holds gun
+gun weapon yes
+sam in cafe
+sam works_in cafe
+sam hunger full
+bread edible yes
+sam sells bread
+sam holds bread
+bread2 edible yes
+sam sells bread2
+sam holds bread2
+bread3 edible yes
+sam sells bread3
+sam holds bread3
+coin2 in office
+office offers coin2
+coin2 wage_of office
+turns: 12

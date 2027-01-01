@@ -1,0 +1,441 @@
+{
+ "kinds": {
+  "person": "a person",
+  "place": "a place",
+  "thing": "a thing",
+  "money": "money"
+ },
+ "lists": {
+  "people": "person",
+  "places": "place",
+  "things": "thing",
+  "money": "money"
+ },
+ "where": {
+  "in": "first",
+  "holds": "last"
+ },
+ "placed": [
+  "person",
+  "money"
+ ],
+ "dead": [
+  "alive",
+  "no"
+ ],
+ "props": {
+  "alive": {
+   "of": "person",
+   "values": {
+    "yes": "yes",
+    "no": "no"
+   },
+   "def": "Alive"
+  },
+  "size": {
+   "of": "person",
+   "values": {
+    "small": "small",
+    "medium": "medium",
+    "big": "big"
+   },
+   "def": "Size"
+  },
+  "morality": {
+   "of": "person",
+   "values": {
+    "high": "high",
+    "medium": "medium",
+    "low": "low"
+   },
+   "def": "What they are capable of"
+  },
+  "time": {
+   "of": "world",
+   "values": {
+    "day": "day",
+    "night": "night"
+   },
+   "def": "Day or night"
+  },
+  "portable": {
+   "of": "thing",
+   "values": {
+    "yes": "yes"
+   },
+   "def": "Can be carried"
+  },
+  "stolen": {
+   "of": "thing",
+   "values": {
+    "yes": "yes"
+   },
+   "def": "Stolen"
+  },
+  "safe": {
+   "of": "person",
+   "values": {
+    "no": "no"
+   },
+   "def": "Safe"
+  },
+  "mood": {
+   "of": "person",
+   "values": {
+    "neutral": "neutral",
+    "sad": "sad"
+   },
+   "def": "Mood"
+  },
+  "hunger": {
+   "of": "person",
+   "values": {
+    "full": "full",
+    "hungry": "hungry"
+   },
+   "def": "Hunger"
+  },
+  "energy": {
+   "of": "person",
+   "values": {
+    "rested": "rested",
+    "tired": "tired"
+   },
+   "def": "Energy"
+  },
+  "body": {
+   "of": "person",
+   "values": {
+    "clean": "clean",
+    "dirty": "dirty"
+   },
+   "def": "Body"
+  },
+  "open": {
+   "of": "place",
+   "values": {
+    "yes": "yes",
+    "no": "no"
+   },
+   "def": "Open"
+  },
+  "edible": {
+   "of": "thing",
+   "values": {
+    "yes": "yes"
+   },
+   "def": "Can be eaten"
+  },
+  "lonely": {
+   "of": "person",
+   "values": {
+    "yes": "yes"
+   },
+   "def": "Lonely"
+  },
+  "health": {
+   "of": "person",
+   "values": {
+    "well": "well",
+    "wounded": "wounded"
+   },
+   "def": "Health"
+  },
+  "weapon": {
+   "of": "thing",
+   "values": {
+    "yes": "yes"
+   },
+   "def": "A weapon"
+  },
+  "armed": {
+   "of": "person",
+   "values": {
+    "yes": "yes"
+   },
+   "def": "Armed"
+  }
+ },
+ "relations": {
+  "kind": {
+   "sig": [
+    "what",
+    "kind"
+   ],
+   "def": "is"
+  },
+  "in": {
+   "sig": [
+    "who",
+    "where"
+   ],
+   "def": "is in"
+  },
+  "asks_about": {
+   "sig": [
+    "who",
+    "whom"
+   ],
+   "def": "asks about"
+  },
+  "was_asked": {
+   "sig": [
+    "who",
+    "whom"
+   ],
+   "def": "was asked about"
+  },
+  "heard_of": {
+   "sig": [
+    "who",
+    "whom"
+   ],
+   "def": "was told about"
+  },
+  "contact": {
+   "sig": [
+    "who",
+    "whom"
+   ],
+   "def": "is with"
+  },
+  "hides": {
+   "sig": [
+    "who",
+    "whom"
+   ],
+   "def": "hides where they are"
+  },
+  "holds": {
+   "sig": [
+    "who",
+    "what"
+   ],
+   "def": "holds"
+  },
+  "owns": {
+   "sig": [
+    "who",
+    "what"
+   ],
+   "def": "owns"
+  },
+  "foreign_to": {
+   "sig": [
+    "what",
+    "who"
+   ],
+   "def": "is not the thing of"
+  },
+  "sells": {
+   "sig": [
+    "who",
+    "what"
+   ],
+   "def": "sells"
+  },
+  "offers": {
+   "sig": [
+    "where",
+    "what"
+   ],
+   "def": "pays for work with"
+  },
+  "wage_of": {
+   "sig": [
+    "what",
+    "where"
+   ],
+   "def": "is the wage of"
+  },
+  "aims_at": {
+   "sig": [
+    "who",
+    "whom"
+   ],
+   "def": "aims at"
+  },
+  "shot": {
+   "sig": [
+    "who",
+    "whom"
+   ],
+   "def": "has shot"
+  },
+  "robbed": {
+   "sig": [
+    "who",
+    "whom"
+   ],
+   "def": "has robbed"
+  },
+  "taken_from": {
+   "sig": [
+    "what",
+    "whom"
+   ],
+   "def": "was taken from"
+  },
+  "on_sale_to": {
+   "sig": [
+    "what",
+    "who"
+   ],
+   "def": "can be bought right now by"
+  },
+  "wronged": {
+   "sig": [
+    "who",
+    "whom"
+   ],
+   "def": "has hurt (shot or robbed)"
+  },
+  "worries_about": {
+   "sig": [
+    "who",
+    "whom"
+   ],
+   "def": "worries about the wound of"
+  },
+  "resents": {
+   "sig": [
+    "who",
+    "whom"
+   ],
+   "def": "wants to get even with"
+  },
+  "got_even": {
+   "sig": [
+    "who",
+    "whom"
+   ],
+   "def": "has got even with"
+  },
+  "works_in": {
+   "sig": [
+    "who",
+    "where"
+   ],
+   "def": "has a place of work in"
+  },
+  "away_from": {
+   "sig": [
+    "who",
+    "where"
+   ],
+   "def": "should be at work by day in"
+  }
+ },
+ "actions": {
+  "go": {
+   "sig": [
+    "to"
+   ],
+   "def": "go"
+  },
+  "ask": {
+   "sig": [
+    "to",
+    "who"
+   ],
+   "def": "ask about"
+  },
+  "tell": {
+   "sig": [
+    "to",
+    "who"
+   ],
+   "def": "tell about"
+  },
+  "lie": {
+   "sig": [
+    "to",
+    "who",
+    "place"
+   ],
+   "def": "lie about"
+  },
+  "dont_know": {
+   "sig": [
+    "to",
+    "who"
+   ],
+   "def": "say you do not know"
+  },
+  "take": {
+   "sig": [
+    "thing"
+   ],
+   "def": "take"
+  },
+  "drop": {
+   "sig": [
+    "thing"
+   ],
+   "def": "put down"
+  },
+  "work": {
+   "sig": [
+    "pay"
+   ],
+   "def": "work for"
+  },
+  "buy": {
+   "sig": [
+    "thing",
+    "pay"
+   ],
+   "def": "buy"
+  },
+  "eat": {
+   "sig": [
+    "thing"
+   ],
+   "def": "eat"
+  },
+  "wash": {
+   "sig": [],
+   "def": "wash"
+  },
+  "play": {
+   "sig": [],
+   "def": "have fun"
+  },
+  "sleep": {
+   "sig": [],
+   "def": "sleep"
+  },
+  "aim": {
+   "sig": [
+    "who"
+   ],
+   "def": "aim at"
+  },
+  "shoot": {
+   "sig": [
+    "who"
+   ],
+   "def": "shoot"
+  },
+  "rob": {
+   "sig": [
+    "who",
+    "thing"
+   ],
+   "def": "rob"
+  },
+  "heal": {
+   "sig": [
+    "who"
+   ],
+   "def": "tend"
+  },
+  "give": {
+   "sig": [
+    "thing",
+    "to"
+   ],
+   "def": "give"
+  }
+ }
+}
